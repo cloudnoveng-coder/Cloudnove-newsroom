@@ -1,0 +1,5 @@
+{
+  "crons": [
+    { "path": "/api/refresh?brief=true", "schedule": "0 7 * * *" }
+  ]
+}

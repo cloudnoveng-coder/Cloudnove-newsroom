@@ -1,0 +1,62 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  ::selection {
+    background: #E8A33D;
+    color: #0A0E12;
+  }
+  a {
+    text-underline-offset: 3px;
+  }
+  :focus-visible {
+    outline: 2px solid #E8A33D;
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .cn-panel {
+    @apply bg-panel border border-line rounded-lg;
+  }
+  .cn-eyebrow {
+    @apply font-mono text-[11px] tracking-[0.18em] uppercase text-ash;
+  }
+  .cn-btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-md px-4 py-2 text-sm font-medium
+      transition-colors disabled:opacity-50 disabled:pointer-events-none;
+  }
+  .cn-btn-primary {
+    @apply cn-btn bg-amber text-ink hover:bg-amber/90;
+  }
+  .cn-btn-ghost {
+    @apply cn-btn border border-line text-paper hover:border-amber/60 hover:text-amber;
+  }
+  .cn-input {
+    @apply bg-panel2 border border-line rounded-md px-3 py-2 text-sm text-paper placeholder:text-ash
+      focus:border-amber/60 focus:outline-none;
+  }
+}
+
+/* Radar sweep signature element used in the dashboard header */
+.cn-radar {
+  position: relative;
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  border: 1.5px solid #4A90D9;
+}
+.cn-radar::after {
+  content: "";
+  position: absolute;
+  inset: -1.5px;
+  border-radius: 999px;
+  border-top: 1.5px solid #E8A33D;
+  animation: sweep 2.4s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .cn-radar::after {
+    animation: none;
+  }
+}

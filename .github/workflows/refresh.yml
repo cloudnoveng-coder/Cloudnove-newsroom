@@ -1,0 +1,20 @@
+name: Cloudnove signal refresh
+
+# Vercel's free (Hobby) plan only allows cron jobs to run once a day, so the
+# 15-minute ingestion cadence runs here instead, via GitHub Actions' free
+# scheduled workflows. vercel.json still has one daily cron for the compiled
+# "daily intelligence brief" (that one's fine on Hobby since it's once/day).
+#
+# Setup: Settings -> Secrets and variables -> Actions -> New repository secret
+#   APP_URL = https://your-app.vercel.app
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch: {}
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Hit /api/refresh
+        run: curl -fsS "${{ secrets.APP_URL }}/api/refresh"
